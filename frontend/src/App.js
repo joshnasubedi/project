@@ -1,23 +1,28 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
 import Login from "./components/Login";
 import Home from "./components/Home";
 import ParentMap from "./components/ParentMap";
 import DriverMap from "./components/DriverMap";
 import Dashboard from "./components/Dashboard";
-import DriverLogin from "./components/DriverLogin"; 
+import DriverLogin from "./components/DriverLogin";
 import Driverhomepage from "./components/Driverhomepage";
-import Attendance from './components/Attendance';
+import Attendance from "./components/Attendance";
 import Layout from "./components/Layout";
 import Layoutdriver from "./components/Layoutdriver";
-import Driversidebar from "./components/Driversidebar";
 import InfoDriver from "./components/InfoDriver";
 import ImageTest from "./components/ImageTest";
 import SimpleMap from "./components/SimpleMap";
 import RoutesInfo from "./components/RoutesInfo";
 import { NotificationProvider } from "./context/NotificationContext";
-import ProtectedDriverRoute from './components/ProtectedDriverRoute';
-import ProtectedRoute from './components/ProtectedRoute';
+import ProtectedDriverRoute from "./components/ProtectedDriverRoute";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -32,7 +37,7 @@ function App() {
           <Route path="/driver-login" element={<DriverLogin />} />
 
           {/* Protected parent routes with layout - CHANGED PATH */}
-          <Route 
+          <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
@@ -47,11 +52,14 @@ function App() {
           </Route>
 
           {/* Protected driver routes */}
-          <Route path="/driver-homepage" element={
-            <ProtectedDriverRoute>
-              <Layoutdriver />
-            </ProtectedDriverRoute>
-          }>
+          <Route
+            path="/driver-homepage"
+            element={
+              <ProtectedDriverRoute>
+                <Layoutdriver />
+              </ProtectedDriverRoute>
+            }
+          >
             <Route index element={<Driverhomepage />} />
             <Route path="livemap" element={<DriverMap />} />
             <Route path="attendance" element={<Attendance />} />

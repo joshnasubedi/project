@@ -2,7 +2,7 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
 import Driversidebar from "./Driversidebar";
-import './Driverdashboard.css';
+import "./Driverdashboard.css";
 
 function Layoutdriver() {
   return (
@@ -13,7 +13,6 @@ function Layoutdriver() {
       </main>
     </div>
   );
-
 }
 
 export default Layoutdriver;

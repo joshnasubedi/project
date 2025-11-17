@@ -21,7 +21,8 @@
     "phoneNumber": {
       "type": "biginteger",
       "min": "10",
-      "max": "10"
+      "max": "10",
+      "required": false
     },
     "email": {
       "type": "email"

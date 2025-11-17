@@ -12,12 +12,14 @@ const RoutesInfo = () => {
       startTime: "07:30 AM",
       endTime: "08:45 AM",
       status: "active",
-      students: 4,
+      students: 5,
       pickupPoints: [
-        { lat: 27.7172, lng: 85.3240, name: "Child 1 - School Gate", time: "07:30 AM" },
-        { lat: 27.7200, lng: 85.3200, name: "Child 2 - Park Area", time: "07:45 AM" },
-        { lat: 27.7150, lng: 85.3280, name: "Child 3 - Main Road", time: "08:00 AM" },
-        { lat: 27.7220, lng: 85.3220, name: "Child 4 - Community Center", time: "08:15 AM" }
+        
+  { lat: 27.6703017, lng: 85.322441, name: "Child 1 - School Gate", time: "07:30 AM" },
+  { lat: 27.6902319, lng: 85.3194997, name: "Child 2 - Park Area", time: "07:45 AM" },
+  { lat: 27.6976729, lng: 85.325825, name: "Child 3 - Main Road", time: "08:00 AM" },
+  { lat: 27.6947084, lng: 85.3401176, name: "Child 4 - Community Center", time: "08:20 AM" },
+
       ]
     },
 

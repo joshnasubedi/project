@@ -6,8 +6,7 @@ const NotificationBell = () => {
   const { 
     notifications, 
     unreadCount, 
-    markAsRead, 
-    markAllAsRead, 
+   
     loading, 
     refreshNotifications,
   } = useNotifications();
@@ -18,7 +17,10 @@ const NotificationBell = () => {
   const formatTime = (timestamp) => {
     return new Date(timestamp).toLocaleTimeString('en-US', {
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
+      day: 'numeric',
+       month: 'long',
+    year: 'numeric'
     });
   };
 
@@ -54,7 +56,6 @@ const NotificationBell = () => {
     
     if (data.status === 'sent') {
       console.log('📨 Marking notification as read:', notification.id);
-      markAsRead(notification.id);
     }
   };
 
@@ -170,7 +171,7 @@ const NotificationBell = () => {
           {notifications.length > 0 && (
             <div className="p-3 border-t bg-gray-50 flex justify-between items-center">
               <span className="text-xs text-gray-600">
-                {notifications.length} total, {unreadCount} unread
+                {notifications.length} total 
               </span>
             </div>
           )}

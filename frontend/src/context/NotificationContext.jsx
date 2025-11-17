@@ -135,52 +135,7 @@ export const NotificationProvider = ({ children }) => {
     }
   };
 
-  // ✅ DEFINE markAsRead function
-  const markAsRead = async (notificationId) => {
-    try {
-      await notificationService.markAsRead(notificationId);
-      setNotifications(prev =>
-        prev.map(notif => {
-          if (notif.id === notificationId) {
-            return {
-              ...notif,
-              notification_status: 'read'
-            };
-          }
-          return notif;
-        })
-      );
-      setUnreadCount(prev => Math.max(0, prev - 1));
-    } catch (error) {
-      console.error('Error marking notification as read:', error);
-      alert('Failed to mark notification as read');
-    }
-  };
 
-  // ✅ DEFINE markAllAsRead function
-  const markAllAsRead = async () => {
-    const unreadNotifications = notifications.filter(notif => {
-      const data = getNotificationData(notif);
-      return data.status === 'sent';
-    });
-    
-    try {
-      for (const notif of unreadNotifications) {
-        await notificationService.markAsRead(notif.id);
-      }
-      
-      setNotifications(prev =>
-        prev.map(notif => ({
-          ...notif,
-          notification_status: 'read'
-        }))
-      );
-      setUnreadCount(0);
-    } catch (error) {
-      console.error('Error marking all as read:', error);
-      alert('Failed to mark all notifications as read');
-    }
-  };
 
 const clearAllNotifications = async () => {
   try {
@@ -374,8 +329,6 @@ const testClearFunctionality = async () => {
     unreadCount,
     isConnected,
     loading,
-    markAsRead,
-    markAllAsRead,
     loadNotifications,
     refreshNotifications: loadNotifications,
     addNotification,
