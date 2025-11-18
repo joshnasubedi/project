@@ -2,7 +2,7 @@ const path = require("path");
 const fs = require("fs");
 const axios = require("axios");
 
-// Load graph data
+// Loads graph data
 const graphPath = path.join(__dirname, "..", "osm", "road_graph_DENSE.json");
   const outputPath = path.join(__dirname, '..', 'osm', 'road_graph_BRIDGED.json');
 
@@ -17,12 +17,12 @@ try {
   const graphData = fs.readFileSync(graphPath, "utf-8");
   graph = JSON.parse(graphData);
   console.log(
-    `✅ Loaded graph: ${Object.keys(graph.nodes).length} nodes, ${
+    `Loaded graph: ${Object.keys(graph.nodes).length} nodes, ${
       graph.edges.length
     } edges`
   );
 } catch (error) {
-  console.error("❌ Failed to load road graph:", error.message);
+  console.error(" Failed to load road graph:", error.message);
   process.exit(1);
 }
 
@@ -30,7 +30,7 @@ const nodes = graph.nodes;
 const edges = graph.edges;
 
 // Build adjacency list with validation
-console.log("🔍 Building road network...");
+console.log(" Building road network...");
 const adjacencyList = {};
 let validEdges = 0;
 
@@ -65,7 +65,7 @@ edges.forEach((edge) => {
 });
 
 console.log(
-  `🛣️ Road network: ${
+  ` Road network: ${
     Object.keys(adjacencyList).length
   } connected nodes, ${validEdges} valid edges`
 );
@@ -115,7 +115,7 @@ function dijkstra(startId, endId) {
   );
 
   if (!adjacencyList[startId] || adjacencyList[startId].length === 0) {
-    console.log(`❌ Start node ${startId} has NO road connections`);
+    console.log(` Start node ${startId} has NO road connections`);
     return {
       path: [],
       distance: Infinity,
@@ -125,7 +125,7 @@ function dijkstra(startId, endId) {
   }
 
   if (!adjacencyList[endId] || adjacencyList[endId].length === 0) {
-    console.log(`❌ End node ${endId} has NO road connections`);
+    console.log(` End node ${endId} has NO road connections`);
     return {
       path: [],
       distance: Infinity,
@@ -163,7 +163,7 @@ function dijkstra(startId, endId) {
     if (current.id === endId) {
       foundDestination = true;
       console.log(
-        `🎯 Dijkstra found destination after ${iterations} iterations`
+        ` Dijkstra found destination after ${iterations} iterations`
       );
       break;
     }
@@ -182,7 +182,7 @@ function dijkstra(startId, endId) {
   }
 
   console.log(
-    `🔍 Dijkstra completed: ${iterations} iterations, visited ${
+    ` Dijkstra completed: ${iterations} iterations, visited ${
       Object.keys(visited).length
     } nodes`
   );
@@ -198,7 +198,7 @@ function dijkstra(startId, endId) {
 
   // Check if we found a valid path
   if (path.length === 0 || path[0] !== startId) {
-    console.log(`❌ DIJKSTRA: NO ROAD PATH FOUND from ${startId} to ${endId}`);
+    console.log(` DIJKSTRA: NO ROAD PATH FOUND from ${startId} to ${endId}`);
 
     // Fallback to straight line using node coordinates
     const startNode = nodes[startId];
@@ -223,7 +223,7 @@ function dijkstra(startId, endId) {
   }
 
   console.log(
-    `✅ DIJKSTRA SUCCESS: ${path.length} nodes, ${distances[endId].toFixed(
+    ` DIJKSTRA SUCCESS: ${path.length} nodes, ${distances[endId].toFixed(
       2
     )}km`
   );
@@ -246,7 +246,7 @@ async function getOSRMRoute(startLat, startLng, endLat, endLng) {
       `🌐: ${startLat},${startLng} → ${endLat},${endLng}`
     );
 
-    const osrmUrl = `http://router.project-osrm.org/route/v1/driving/${startLng},${startLat};${endLng},${endLat}?overview=full&geometries=geojson`;
+   const osrmUrl = `http://router.project-osrm.org/route/v1/driving/${startLng},${startLat};${endLng},${endLat}?overview=full&geometries=geojson`;
 
     const response = await axios.get(osrmUrl, { timeout: 10000 });
 
@@ -255,7 +255,7 @@ async function getOSRMRoute(startLat, startLng, endLat, endLng) {
       !response.data.routes ||
       response.data.routes.length === 0
     ) {
-      throw new Error("OSRM returned no route");
+      throw new Error("It returned no route");
     }
 
     const route = response.data.routes[0];
@@ -263,7 +263,7 @@ async function getOSRMRoute(startLat, startLng, endLat, endLng) {
     const geometry = route.geometry;
 
     console.log(
-      `✅ route found: ${distance.toFixed(2)}km, ${
+      ` route found: ${distance.toFixed(2)}km, ${
         geometry.coordinates.length
       } points`
     );
